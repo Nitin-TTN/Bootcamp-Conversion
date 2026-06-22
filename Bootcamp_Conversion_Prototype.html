@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NewersWorld | Admin — Bootcamp Bulk Conversion</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f6fa; color: #333; font-size: 13px; }
+
+/* ─── TOP NAV ─── */
+.topnav {
+  background: #fff;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  border-bottom: 1px solid #ececec;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1a1a2e;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.logo-diamonds {
+  display: flex;
+  gap: 2px;
+}
+.diamond {
+  width: 14px; height: 14px;
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+.d1 { background: #e91e8c; }
+.d2 { background: #c2185b; transform: rotate(45deg) translateX(-4px); }
+.d3 { background: #29b6f6; transform: rotate(45deg) translateX(2px); }
+.logo-text { font-weight: 800; font-size: 16px; color: #1a1a2e; }
+.logo-text span { color: #bbb; font-weight: 400; }
+
+.topnav-search {
+  margin-left: 24px;
+  flex: 1;
+  max-width: 400px;
+  position: relative;
+}
+.topnav-search input {
+  width: 100%;
+  background: #f5f6fa;
+  border: 1px solid #e8e8e8;
+  border-radius: 22px;
+  padding: 7px 16px 7px 36px;
+  font-size: 12.5px;
+  color: #555;
+  outline: none;
+}
+.topnav-search .si {
+  position: absolute;
+  left: 12px; top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  font-size: 13px;
+}
+
+.topnav-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #666;
+}
+.topnav-right .icon-btn {
+  background: none; border: none;
+  cursor: pointer; color: #666; font-size: 15px;
+  position: relative;
+}
+.badge-dot {
+  position: absolute; top: -3px; right: -3px;
+  width: 8px; height: 8px;
+  background: #e91e8c;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+.avatar-wrap {
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer;
+}
+.avatar {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: linear-gradient(135deg, #e91e8c, #29b6f6);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 13px;
+}
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  position: fixed;
+  top: 56px; left: 0;
+  width: 210px;
+  height: calc(100vh - 56px);
+  background: #fff;
+  border-right: 1px solid #ececec;
+  overflow-y: auto;
+  z-index: 90;
+  padding: 10px 0;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  color: #444;
+  font-size: 13px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all 0.15s;
+  position: relative;
+}
+.nav-item:hover { background: #fdf0f7; color: #e91e8c; }
+.nav-item.active {
+  background: #fdf0f7;
+  color: #e91e8c;
+  border-left-color: #e91e8c;
+  font-weight: 600;
+}
+.nav-item .ni { font-size: 15px; width: 20px; text-align: center; flex-shrink: 0; }
+.nav-item .chev { margin-left: auto; font-size: 10px; color: #bbb; }
+.nav-sub { padding-left: 50px; }
+.nav-sub .nav-item { font-size: 12.5px; border-left: none; padding: 8px 10px; }
+.nav-sub .nav-item.active {
+  color: #e91e8c; font-weight: 600;
+  border-left: none; background: none;
+}
+
+/* ─── MAIN ─── */
+.main {
+  margin-left: 210px;
+  margin-top: 56px;
+  padding: 0;
+  min-height: calc(100vh - 56px);
+}
+.content-area { padding: 24px; }
+
+/* ─── PAGE HEADER ─── */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.page-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.back-btn {
+  background: none; border: none;
+  color: #888; font-size: 17px;
+  cursor: pointer; padding: 0 4px;
+  display: flex; align-items: center;
+}
+.back-btn:hover { color: #e91e8c; }
+.page-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+/* ─── ADD BUTTON (NW style) ─── */
+.btn-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #444;
+}
+.btn-add .add-circle {
+  width: 32px; height: 32px;
+  background: #e91e8c;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 18px; font-weight: 400;
+  box-shadow: 0 2px 8px rgba(233,30,140,0.35);
+}
+.btn-add:hover .add-circle { background: #c2185b; }
+
+/* ─── GENERAL BUTTONS ─── */
+.btn {
+  padding: 7px 16px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s;
+}
+.btn-pink { background: #e91e8c; color: #fff; }
+.btn-pink:hover { background: #c2185b; }
+.btn-outline {
+  background: #fff; color: #555;
+  border: 1px solid #ddd;
+}
+.btn-outline:hover { background: #f9f9f9; }
+.btn-ghost {
+  background: none; color: #777;
+  border: 1px solid #ddd;
+}
+.btn-ghost:hover { background: #f5f5f5; }
+.btn-green { background: #e91e8c; color: #fff; }
+.btn-green:hover { background: #c2185b; }
+.btn-sm { padding: 5px 11px; font-size: 12px; }
+.btn-xs { padding: 4px 9px; font-size: 11.5px; }
+
+/* ─── EXCEL BUTTON (NW style — pink text) ─── */
+.btn-excel {
+  background: none; border: none;
+  color: #e91e8c; font-size: 12.5px;
+  font-weight: 600; cursor: pointer;
+  display: flex; align-items: center; gap: 5px;
+  padding: 5px 0;
+}
+.btn-excel:hover { color: #c2185b; }
+
+/* ─── TABLE CARD ─── */
+.table-card {
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #ececec;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #f0f0f0;
+  flex-wrap: wrap;
+}
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f9f9f9;
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
+  padding: 6px 12px;
+  min-width: 200px;
+}
+.search-input-wrap input {
+  border: none; background: transparent;
+  outline: none; font-size: 12.5px; color: #333; width: 160px;
+}
+.search-input-wrap .si { color: #bbb; font-size: 12px; }
+
+.show-wrap {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12.5px; color: #666;
+}
+.show-wrap select {
+  border: 1px solid #e0e0e0; border-radius: 5px;
+  padding: 4px 6px; font-size: 12px; color: #333; background: #fff;
+}
+
+/* ─── DATA TABLE ─── */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th {
+  padding: 11px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1a1a2e;
+  border-bottom: 1px solid #efefef;
+  background: #fff;
+  white-space: nowrap;
+}
+.data-table th .sort { color: #ccc; font-size: 11px; margin-left: 4px; }
+.data-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid #f5f5f5;
+  font-size: 12.5px;
+  color: #444;
+  vertical-align: middle;
+}
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr:hover { background: #fafafa; }
+.link { color: #2979cf; cursor: pointer; text-decoration: none; }
+.link:hover { text-decoration: underline; }
+.count-link {
+  color: #2979cf; cursor: pointer; font-weight: 600;
+  border-bottom: 1px dashed #2979cf;
+}
+.three-dots {
+  background: none; border: none; cursor: pointer;
+  color: #999; font-size: 18px; padding: 0 4px;
+  letter-spacing: 1px;
+  display: flex; align-items: center;
+}
+.three-dots:hover { color: #e91e8c; }
+
+/* ─── BADGES ─── */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px;
+  border-radius: 100px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.badge-green  { background: #fdf0f7; color: #c2185b; border: 1px solid #f8c9e4; }
+.badge-orange { background: #fff8e1; color: #b05d00; border: 1px solid #ffe082; }
+.badge-red    { background: #fff0f0; color: #c0392b; border: 1px solid #fca5a5; }
+.badge-partial{ background: #fff8e1; color: #b05d00; border: 1px solid #ffe082; }
+.badge-blue   { background: #fdf0f7; color: #c2185b; border: 1px solid #f8c9e4; }
+.badge-gray   { background: #f0f0f0; color: #666; }
+
+/* ─── PAGINATION ─── */
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-top: 1px solid #f0f0f0;
+  font-size: 12px;
+  color: #888;
+}
+.pg-controls { display: flex; gap: 4px; }
+.pg-btn {
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 5px;
+  border: 1px solid #e8e8e8;
+  background: #fff;
+  font-size: 12px; color: #555;
+  cursor: pointer;
+}
+.pg-btn.active { background: #e91e8c; color: #fff; border-color: #e91e8c; }
+.pg-btn:hover:not(.active) { background: #fdf0f7; color: #e91e8c; }
+
+/* ─── WIZARD STEPPER ─── */
+.stepper {
+  display: flex;
+  align-items: center;
+  padding: 20px 24px;
+  background: #fff;
+  border-bottom: 1px solid #ececec;
+}
+.step-item { display: flex; align-items: center; }
+.step-bubble {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+  border: 2px solid #ddd;
+  background: #fff; color: #bbb;
+  flex-shrink: 0;
+}
+.step-bubble.active { border-color: #e91e8c; background: #e91e8c; color: #fff; }
+.step-bubble.done   { border-color: #c2185b; background: #c2185b; color: #fff; }
+.step-info { margin-left: 10px; }
+.step-info .sn { font-size: 12.5px; font-weight: 600; color: #bbb; }
+.step-info .sn.active { color: #e91e8c; }
+.step-info .sn.done  { color: #c2185b; }
+.step-info .sd { font-size: 11px; color: #ccc; margin-top: 1px; }
+.step-line {
+  flex: 1; height: 1px;
+  background: #e8e8e8;
+  margin: 0 14px;
+}
+.step-line.done { background: #c2185b; }
+
+/* ─── CONTENT CARD ─── */
+.content-card {
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #ececec;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  overflow: hidden;
+}
+.content-card-body { padding: 24px; }
+
+/* ─── UPLOAD ─── */
+.dl-card {
+  background: #fdf0f7;
+  border: 1px solid #f8c9e4;
+  border-radius: 8px;
+  padding: 14px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px;
+}
+.dl-card .dl-info .dl-title { font-size: 13px; font-weight: 700; color: #c2185b; }
+.dl-card .dl-info .dl-sub { font-size: 11.5px; color: #e91e8c; margin-top: 3px; }
+
+.upload-zone {
+  border: 2px dashed #ddd;
+  border-radius: 8px;
+  padding: 40px 20px;
+  text-align: center;
+  background: #fafafa;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.upload-zone:hover { border-color: #e91e8c; background: #fdf0f7; }
+.upload-zone.has-file { border-color: #1db954; background: #f0fdf6; border-style: solid; }
+.upload-zone .upi { font-size: 38px; margin-bottom: 10px; }
+.upload-zone .upt { font-size: 14px; font-weight: 700; color: #333; margin-bottom: 6px; }
+.upload-zone .ups { font-size: 12px; color: #aaa; }
+.upload-zone .ups span { color: #e91e8c; font-weight: 600; cursor: pointer; }
+
+/* ─── COLUMN CHIPS ─── */
+.col-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.col-chip {
+  background: #f5f6fa;
+  border: 1px solid #e8e8e8;
+  border-radius: 5px;
+  padding: 6px 12px;
+  font-size: 12px; color: #444;
+  display: flex; align-items: center; gap: 5px;
+}
+.chip-req { font-size: 10px; color: #e91e8c; font-weight: 700; }
+.chip-cond { font-size: 10px; color: #f57c00; font-weight: 700; }
+
+/* ─── ALERT ─── */
+.alert {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 11px 14px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+.alert-error   { background: #fff5f5; border: 1px solid #ffc5c5; color: #b91c1c; }
+.alert-success { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+.alert-info    { background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; }
+
+/* ─── SUMMARY STRIP ─── */
+.summary-strip {
+  display: flex;
+  border: 1px solid #ececec;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  background: #fff;
+}
+.sum-item {
+  flex: 1;
+  padding: 12px 18px;
+  border-right: 1px solid #ececec;
+  text-align: center;
+}
+.sum-item:last-child { border-right: none; }
+.sum-item .sv { font-size: 22px; font-weight: 800; color: #1a1a2e; }
+.sum-item .sv.pink { color: #e91e8c; }
+.sum-item .sv.green { color: #e91e8c; }
+.sum-item .sv.orange { color: #c2185b; }
+.sum-item .sv.red { color: #b91c1c; }
+.sum-item .sl { font-size: 11px; color: #888; margin-top: 3px; }
+
+/* ─── ERROR ROW ─── */
+.row-err { background: #fff8f8 !important; }
+.err-i {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 17px; height: 17px;
+  background: #e53e3e; color: #fff;
+  border-radius: 50%; font-size: 9px; font-weight: 700;
+  cursor: help; flex-shrink: 0;
+  position: relative;
+}
+.err-i:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 22px; top: -4px;
+  background: #1a1a2e; color: #fff;
+  font-size: 11px; padding: 5px 10px;
+  border-radius: 5px; white-space: nowrap;
+  z-index: 300; font-weight: 400;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* ─── REMOVE BTN ─── */
+.remove-btn {
+  background: none; border: none;
+  cursor: pointer; color: #ccc;
+  font-size: 14px; padding: 3px 5px;
+  border-radius: 4px; transition: all 0.15s;
+}
+.remove-btn:hover { color: #e53e3e; background: #fff5f5; }
+
+/* ─── STEP FOOTER ─── */
+.step-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px;
+  border-top: 1px solid #f0f0f0;
+  background: #fafafa;
+}
+
+/* ─── REVIEW SUMMARY ─── */
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  padding: 18px 20px;
+  background: #fafafa;
+  border-radius: 8px;
+  border: 1px solid #ececec;
+  margin-bottom: 20px;
+}
+.rf .rl { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
+.rf .rv { font-size: 14px; font-weight: 700; color: #1a1a2e; }
+.rf .rv.pink { color: #e91e8c; }
+.rf .rv.green { color: #e91e8c; }
+.rf .rv.orange { color: #c2185b; }
+
+/* ─── POST CONV CHECKLIST ─── */
+.post-grid {
+  display: grid; grid-template-columns: repeat(2,1fr);
+  gap: 8px; margin-bottom: 20px;
+}
+.post-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 12.5px; color: #444; padding: 7px 10px;
+  background: #fafafa; border-radius: 6px; border: 1px solid #f0f0f0;
+}
+.post-item .pi { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+.post-item.suppressed { color: #aaa; }
+
+/* ─── MODAL ─── */
+.overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.35); z-index: 500;
+  align-items: center; justify-content: center;
+}
+.overlay.show { display: flex; }
+.modal {
+  background: #fff; border-radius: 12px;
+  width: 460px; max-width: 95vw;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+  overflow: hidden;
+}
+.modal-hd {
+  padding: 16px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid #f0f0f0;
+}
+.modal-hd .mt { font-size: 15px; font-weight: 700; color: #1a1a2e; }
+.modal-hd .mc { background: none; border: none; cursor: pointer; color: #bbb; font-size: 18px; }
+.modal-hd .mc:hover { color: #e91e8c; }
+.modal-bd { padding: 18px 20px; }
+.modal-ft { padding: 12px 20px; border-top: 1px solid #f0f0f0; display: flex; justify-content: flex-end; gap: 8px; }
+.modal-tbl { width: 100%; border-collapse: collapse; }
+.modal-tbl th { padding: 8px 12px; font-size: 11.5px; font-weight: 700; color: #777; text-align: left; border-bottom: 1px solid #f0f0f0; background: #fafafa; }
+.modal-tbl td { padding: 9px 12px; font-size: 12.5px; border-bottom: 1px solid #f8f8f8; color: #444; }
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed; bottom: 28px; right: 28px;
+  background: #1a1a2e; color: #fff;
+  padding: 12px 18px; border-radius: 8px;
+  font-size: 13px;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+  z-index: 1000;
+  transform: translateY(80px); opacity: 0;
+  transition: all 0.3s ease;
+  max-width: 360px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ─── MISC ─── */
+.na { color: #ccc; font-style: italic; }
+.missing { color: #e53e3e; font-weight: 600; }
+.section-label {
+  font-size: 12px; font-weight: 700; color: #999;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: 10px; margin-top: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-label::after { content:''; flex:1; height:1px; background:#f0f0f0; }
+.screen { display: none; }
+.screen.active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- ════ TOP NAV ════ -->
+<nav class="topnav">
+  <div class="logo-wrap">
+    <div class="logo-diamonds">
+      <div class="diamond d1"></div>
+      <div class="diamond d2"></div>
+      <div class="diamond d3"></div>
+    </div>
+    <div class="logo-text">NewersWorld<span> | Admin</span></div>
+  </div>
+  <div class="topnav-search">
+    <span class="si">🔍</span>
+    <input type="text" placeholder="Search for Newers, Posts and Hashtags">
+  </div>
+  <div class="topnav-right">
+    <button class="icon-btn">❓</button>
+    <button class="icon-btn" style="position:relative">
+      🔔
+      <span class="badge-dot"></span>
+    </button>
+    <button class="icon-btn">⊞</button>
+    <div class="avatar-wrap">
+      <div class="avatar">N</div>
+      <span style="font-size:12.5px;color:#444">▾</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ════ SIDEBAR ════ -->
+<aside class="sidebar">
+  <div class="nav-item" onclick="goTo('listing')"><span class="ni">🏠</span> Home</div>
+  <div class="nav-item"><span class="ni">👤</span> My Profile</div>
+  <div class="nav-item"><span class="ni">⚡</span> Newer Actions</div>
+  <div class="nav-item"><span class="ni">📅</span> Manage My Time</div>
+  <div class="nav-item"><span class="ni">🕐</span> My Span Time <span class="chev">▼</span></div>
+  <div class="nav-sub">
+    <div class="nav-item">Attendance Snapshot</div>
+    <div class="nav-item">Work Schedule Settings</div>
+  </div>
+  <div class="nav-item"><span class="ni">🎫</span> Tickets <span class="chev">▶</span></div>
+  <div class="nav-item"><span class="ni">☑️</span> My Checklist</div>
+  <div class="nav-item"><span class="ni">✅</span> Approve <span class="chev">▶</span></div>
+
+  <!-- Bootcamp section -->
+  <div style="padding: 14px 18px 6px; font-size:11px; font-weight:700; color:#bbb; text-transform:uppercase; letter-spacing:0.6px">
+    Bootcamp Batch Updates
+  </div>
+  <div class="nav-item active" id="nav-bc" onclick="goTo('listing')">
+    <span class="ni">🎓</span> Bootcamp Bulk Conversion
+  </div>
+
+  <div class="nav-item" style="margin-top:4px"><span class="ni">🔗</span> Important Links</div>
+</aside>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  SCREEN 1 — LISTING                           -->
+<!-- ══════════════════════════════════════════════ -->
+<main class="main">
+<div class="screen active" id="screen-listing">
+  <div class="content-area">
+    <div class="page-header">
+      <div class="page-title-row">
+        <button class="back-btn">‹</button>
+        <div class="page-title">Bootcamp Bulk Conversion</div>
+      </div>
+      <button class="btn-add" onclick="goTo('step1')">
+        <div class="add-circle">+</div>
+        Add
+      </button>
+    </div>
+
+    <div class="table-card">
+      <div class="table-toolbar">
+        <div class="search-input-wrap">
+          <span class="si">🔍</span>
+          <input type="text" placeholder="Search">
+        </div>
+        <button class="btn-excel">Excel ⬆</button>
+        <div class="show-wrap">
+          Show
+          <select><option>10</option><option>25</option><option>50</option></select>
+          items
+        </div>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Batch Name <span class="sort">↕</span></th>
+            <th>Total Converted <span class="sort">↕</span></th>
+            <th>Status <span class="sort">↕</span></th>
+            <th>Last Updated By <span class="sort">↕</span></th>
+            <th>Last Updated On <span class="sort">↕</span></th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>BC-JUL2026-001</strong></td>
+            <td><span class="count-link" onclick="openModal('empModal')">42</span></td>
+            <td><span class="badge badge-green">● Completed</span></td>
+            <td><span class="link">Ruchika Malhotra</span></td>
+            <td>13-Jul-2026 | 10:42 am</td>
+            <td><button class="three-dots">···</button></td>
+          </tr>
+          <tr>
+            <td><strong>BC-JAN2026-001</strong></td>
+            <td><span class="count-link" onclick="openModal('empModal')">38</span></td>
+            <td><span class="badge badge-green">● Completed</span></td>
+            <td><span class="link">Priya Nair</span></td>
+            <td>06-Jan-2026 | 11:15 am</td>
+            <td><button class="three-dots">···</button></td>
+          </tr>
+          <tr>
+            <td><strong>BC-DEC2025-001</strong></td>
+            <td><span class="count-link" onclick="openModal('empModal')">51</span></td>
+            <td><span class="badge badge-partial">● Partial</span></td>
+            <td><span class="link">Niti</span></td>
+            <td>08-Dec-2025 | 09:30 am</td>
+            <td><button class="three-dots">···</button></td>
+          </tr>
+          <tr>
+            <td><strong>BC-JUL2025-001</strong></td>
+            <td><span class="count-link" onclick="openModal('empModal')">28</span></td>
+            <td><span class="badge badge-green">● Completed</span></td>
+            <td><span class="link">Ruchika Malhotra</span></td>
+            <td>14-Jul-2025 | 2:10 pm</td>
+            <td><button class="three-dots">···</button></td>
+          </tr>
+          <tr>
+            <td><strong>BC-JAN2025-001</strong></td>
+            <td><span class="count-link" onclick="openModal('empModal')">33</span></td>
+            <td><span class="badge badge-red">● Failed</span></td>
+            <td><span class="link">Priya Nair</span></td>
+            <td>06-Jan-2025 | 3:45 pm</td>
+            <td><button class="three-dots">···</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="pagination-bar">
+        <span>Showing 1 to 5 of 5</span>
+        <div class="pg-controls">
+          <div class="pg-btn">‹</div>
+          <div class="pg-btn active">1</div>
+          <div class="pg-btn">›</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  SCREEN 2 — STEP 1: UPLOAD DATA               -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="screen" id="screen-step1">
+
+  <!-- Stepper -->
+  <div class="stepper">
+    <div class="step-item">
+      <div class="step-bubble active">1</div>
+      <div class="step-info">
+        <div class="sn active">Upload Data</div>
+        <div class="sd">Download template & upload filled sheet</div>
+      </div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-item">
+      <div class="step-bubble">2</div>
+      <div class="step-info">
+        <div class="sn">Review & Validate</div>
+        <div class="sd">Review employee data & resolve errors</div>
+      </div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-item">
+      <div class="step-bubble">3</div>
+      <div class="step-info">
+        <div class="sn">Review & Submit</div>
+        <div class="sd">Confirm details & execute conversion</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-area">
+    <div class="page-header">
+      <div class="page-title-row">
+        <button class="back-btn" onclick="goTo('listing')">‹</button>
+        <div class="page-title">New Bootcamp Conversion Batch</div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-body">
+
+        <div style="font-size:13.5px;font-weight:700;color:#1a1a2e;margin-bottom:3px">Step 1 — Upload Employee Data</div>
+        <div style="font-size:12.5px;color:#888;margin-bottom:20px">Download the sample sheet, fill in employee details, and upload to proceed.</div>
+
+        <!-- Download block -->
+        <div class="dl-card">
+          <div class="dl-info">
+            <div class="dl-title">📥 &nbsp;Download Sample Sheet</div>
+            <div class="dl-sub">Bootcamp_Conversion_Sample_Sheet.xlsx &nbsp;·&nbsp; Includes column guide and sample row</div>
+          </div>
+          <button class="btn btn-pink btn-sm" onclick="showToast('📥 Sample sheet downloaded')">⬇ Download</button>
+        </div>
+
+        <!-- Required columns -->
+        <div style="font-size:12.5px;font-weight:700;color:#1a1a2e;margin-bottom:8px">Required Columns</div>
+        <div class="col-chips">
+          <div class="col-chip">Newer ID <span class="chip-req">*</span></div>
+          <div class="col-chip">BU <span class="chip-req">*</span></div>
+          <div class="col-chip">Competency <span class="chip-req">*</span></div>
+          <div class="col-chip">Band <span class="chip-req">*</span></div>
+          <div class="col-chip">Designation <span class="chip-req">*</span></div>
+          <div class="col-chip">Conversion Type <span class="chip-req">*</span></div>
+          <div class="col-chip">Duration of Probation <span class="chip-cond">cond.</span></div>
+          <div class="col-chip">Probation Start Date <span class="chip-cond">cond.</span></div>
+          <div class="col-chip">Probation End Date <span class="chip-cond">cond.</span></div>
+        </div>
+        <div style="font-size:11px;color:#aaa;margin-top:7px">
+          <span style="color:#e91e8c;font-weight:700">*</span> Required for all &nbsp;·&nbsp;
+          <span style="color:#f57c00;font-weight:700">cond.</span> Required for Probation conversions only
+        </div>
+
+        <!-- Upload zone -->
+        <div class="section-label" style="margin-top:22px">Upload Completed Sheet</div>
+
+        <div class="upload-zone" id="uploadZone" onclick="simulateUpload()">
+          <div class="upi" id="uploadIcon">📤</div>
+          <div class="upt" id="uploadTitle">Drag & drop your file here</div>
+          <div class="ups" id="uploadSub">or <span>browse to upload</span> &nbsp;·&nbsp; .xlsx files only &nbsp;·&nbsp; Max 5 MB</div>
+        </div>
+
+        <div id="uploadSuccess" style="display:none;margin-top:12px">
+          <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:7px;padding:11px 14px;font-size:12.5px;color:#78350f;display:flex;align-items:center;gap:10px">
+            ⚠️ &nbsp;<strong>Bootcamp_July2026_Data.xlsx</strong> uploaded successfully — 42 records detected. Click <strong>Next</strong> to review.
+          </div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button class="btn btn-ghost" onclick="goTo('listing')">Cancel</button>
+        <button class="btn btn-pink" id="nextBtn1" onclick="goTo('step2')" style="display:none">Next: Review & Validate →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  SCREEN 3 — STEP 2: REVIEW & VALIDATE         -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="screen" id="screen-step2">
+
+  <div class="stepper">
+    <div class="step-item">
+      <div class="step-bubble done">✓</div>
+      <div class="step-info"><div class="sn done">Upload Data</div><div class="sd">Done</div></div>
+    </div>
+    <div class="step-line done"></div>
+    <div class="step-item">
+      <div class="step-bubble active">2</div>
+      <div class="step-info"><div class="sn active">Review & Validate</div><div class="sd">Review employee data & resolve errors</div></div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-item">
+      <div class="step-bubble">3</div>
+      <div class="step-info"><div class="sn">Review & Submit</div><div class="sd">Confirm details & execute conversion</div></div>
+    </div>
+  </div>
+
+  <div class="content-area">
+    <div class="page-header">
+      <div class="page-title-row">
+        <button class="back-btn" onclick="goTo('step1')">‹</button>
+        <div class="page-title">New Bootcamp Conversion Batch — Review & Validate</div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-body">
+
+        <div style="font-size:13.5px;font-weight:700;color:#1a1a2e;margin-bottom:3px">Step 2 — Review & Validate Employee Data</div>
+        <div style="font-size:12.5px;color:#888;margin-bottom:16px">
+          Review all records from the uploaded sheet. Remove or resolve flagged rows before proceeding.
+          &nbsp;<strong style="color:#e91e8c">Conversion DOJ = 13 Jul 2026</strong>
+        </div>
+
+        <div class="alert alert-error" id="errBanner">
+          ⚠️ &nbsp;<strong>2 rows have errors</strong> — please remove the flagged employees before proceeding.
+        </div>
+
+        <!-- Summary -->
+        <div class="summary-strip">
+          <div class="sum-item">
+            <div class="sv pink" id="sTotal">42</div>
+            <div class="sl">Total Employees</div>
+          </div>
+          <div class="sum-item">
+            <div class="sv green" id="sFT">32</div>
+            <div class="sl">Full Time</div>
+          </div>
+          <div class="sum-item">
+            <div class="sv orange" id="sProb">8</div>
+            <div class="sl">Probation</div>
+          </div>
+          <div class="sum-item">
+            <div class="sv red" id="sErr">2</div>
+            <div class="sl">Errors to Resolve</div>
+          </div>
+        </div>
+
+        <!-- Table toolbar -->
+        <div class="table-toolbar" style="padding:0 0 12px;border:none">
+          <div class="search-input-wrap">
+            <span class="si">🔍</span>
+            <input type="text" placeholder="Search by Newer ID or Name">
+          </div>
+          <div class="show-wrap">Show <select><option>10</option><option>25</option></select> items</div>
+        </div>
+
+        <div style="overflow-x:auto">
+          <table class="data-table" id="empTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Trainee Batch <span class="sort">↕</span></th>
+                <th>Newer ID <span class="sort">↕</span></th>
+                <th>Newer Name <span class="sort">↕</span></th>
+                <th>BU</th>
+                <th>Competency</th>
+                <th>Band</th>
+                <th>Designation</th>
+                <th>Conversion Type <span class="sort">↕</span></th>
+                <th>Conversion DOJ</th>
+                <th>Duration</th>
+                <th>Prob. Start Date</th>
+                <th>Prob. End Date</th>
+                <th style="min-width:60px">Action</th>
+              </tr>
+            </thead>
+            <tbody id="empBody"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination-bar" style="padding:10px 0;border:none">
+          <span id="tblInfo">Showing 1 to 10 of 42</span>
+          <div class="pg-controls">
+            <div class="pg-btn">‹</div>
+            <div class="pg-btn active">1</div>
+            <div class="pg-btn">2</div>
+            <div class="pg-btn">3</div>
+            <div class="pg-btn">4</div>
+            <div class="pg-btn">›</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="step-footer">
+        <button class="btn btn-ghost" onclick="goTo('step1')">← Back</button>
+        <button class="btn btn-pink" id="nextBtn2" onclick="goTo('step3')" disabled style="opacity:0.4;cursor:not-allowed">
+          Next: Review & Submit →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  SCREEN 4 — STEP 3: REVIEW & SUBMIT           -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="screen" id="screen-step3">
+
+  <div class="stepper">
+    <div class="step-item">
+      <div class="step-bubble done">✓</div>
+      <div class="step-info"><div class="sn done">Upload Data</div><div class="sd">Done</div></div>
+    </div>
+    <div class="step-line done"></div>
+    <div class="step-item">
+      <div class="step-bubble done">✓</div>
+      <div class="step-info"><div class="sn done">Review & Validate</div><div class="sd">Done</div></div>
+    </div>
+    <div class="step-line done"></div>
+    <div class="step-item">
+      <div class="step-bubble active">3</div>
+      <div class="step-info"><div class="sn active">Review & Submit</div><div class="sd">Confirm & execute conversion</div></div>
+    </div>
+  </div>
+
+  <div class="content-area">
+    <div class="page-header">
+      <div class="page-title-row">
+        <button class="back-btn" onclick="goTo('step2')">‹</button>
+        <div class="page-title">New Bootcamp Conversion Batch — Review & Submit</div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-body">
+
+        <div style="font-size:13.5px;font-weight:700;color:#1a1a2e;margin-bottom:3px">Step 3 — Review & Submit</div>
+        <div style="font-size:12.5px;color:#888;margin-bottom:18px">
+          Verify the summary below. On submit, conversion executes and all post-conversion actions trigger automatically.
+        </div>
+
+        <!-- Batch Summary -->
+        <div style="font-size:12.5px;font-weight:700;color:#1a1a2e;margin-bottom:10px">Batch Summary</div>
+        <div class="review-grid">
+          <div class="rf"><div class="rl">Batch Name</div><div class="rv pink">BC-JUL2026-001</div></div>
+          <div class="rf"><div class="rl">Total Employees</div><div class="rv">40</div></div>
+          <div class="rf"><div class="rl">Full Time</div><div class="rv green">32</div></div>
+          <div class="rf"><div class="rl">Probation</div><div class="rv orange">8</div></div>
+          <div class="rf"><div class="rl">Conversion DOJ</div><div class="rv">13 Jul 2026</div></div>
+          <div class="rf"><div class="rl">Submitted By</div><div class="rv">Niti</div></div>
+          <div class="rf"><div class="rl">Submission Date</div><div class="rv">13 Jul 2026</div></div>
+        </div>
+
+        <!-- Post-conversion actions -->
+        <div style="font-size:12.5px;font-weight:700;color:#1a1a2e;margin-bottom:10px">Post-Conversion Actions (Auto-triggered)</div>
+        <div class="post-grid">
+          <div class="post-item"><span class="pi" style="color:#e91e8c">✓</span> Employment Type, Band, Designation updated</div>
+          <div class="post-item"><span class="pi" style="color:#e91e8c">✓</span> DOJ & Seniority Date set to 13 Jul 2026</div>
+          <div class="post-item"><span class="pi" style="color:#e91e8c">✓</span> Flexible Benefits Plan mail triggered on DOJ</div>
+          <div class="post-item"><span class="pi" style="color:#e91e8c">✓</span> Pahal (CSR @ TO THE NEW) mail triggered on DOJ</div>
+          <div class="post-item"><span class="pi" style="color:#e91e8c">✓</span> PF & Insurance sections enabled</div>
+          <div class="post-item"><span class="pi" style="color:#e91e8c">✓</span> NDA, Employee Consent & Code of Conduct To Dos created</div>
+          <div class="post-item"><span class="pi" style="color:#e91e8c">✓</span> POSH & ISO policy tasks enabled</div>
+          <div class="post-item"><span class="pi" style="color:#e91e8c">✓</span> Probation Connect created (Probation employees only)</div>
+          <div class="post-item suppressed"><span class="pi" style="color:#e53e3e">✗</span> Day 2 training mail — suppressed</div>
+          <div class="post-item suppressed"><span class="pi" style="color:#e53e3e">✗</span> OB Feedback mail & To Do — suppressed</div>
+          <div class="post-item suppressed"><span class="pi" style="color:#e53e3e">✗</span> NEP connects (Day 1/2/30/90) — suppressed for Full Time</div>
+        </div>
+
+        <!-- Yellow note -->
+        <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:7px;padding:11px 14px;font-size:12.5px;color:#78350f;display:flex;align-items:flex-start;gap:8px;margin-bottom:18px;line-height:1.6">
+          ⚠️ &nbsp;<span>Once submitted, this action <strong>cannot be undone</strong>. All 40 employees will be converted effective 13 Jul 2026. Ensure you have verified the data before proceeding.</span>
+        </div>
+
+        <!-- Employee list -->
+        <div style="font-size:12.5px;font-weight:700;color:#1a1a2e;margin-bottom:10px">Employee List (40 employees)</div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th><th>Newer ID</th><th>Newer Name</th>
+              <th>Conversion Type</th><th>Conversion DOJ</th><th>Prob. End Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>NW-10201</td><td><span class="link">Aditya Kumar</span></td><td><span class="badge badge-green">Full Time</span></td><td>13 Jul 2026</td><td class="na">NA</td></tr>
+            <tr><td>2</td><td>NW-10202</td><td><span class="link">Sneha Rajput</span></td><td><span class="badge badge-orange">Probation</span></td><td>13 Jul 2026</td><td>13 Jan 2027</td></tr>
+            <tr><td>3</td><td>NW-10203</td><td><span class="link">Rohan Mehta</span></td><td><span class="badge badge-green">Full Time</span></td><td>13 Jul 2026</td><td class="na">NA</td></tr>
+            <tr><td>4</td><td>NW-10204</td><td><span class="link">Priya Sharma</span></td><td><span class="badge badge-orange">Probation</span></td><td>13 Jul 2026</td><td>13 Jan 2027</td></tr>
+            <tr><td>5</td><td>NW-10205</td><td><span class="link">Vikram Singh</span></td><td><span class="badge badge-green">Full Time</span></td><td>13 Jul 2026</td><td class="na">NA</td></tr>
+            <tr>
+              <td colspan="6" style="text-align:center;color:#bbb;padding:12px;font-style:italic;font-size:12px">
+                … and 35 more employees
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+      <div class="step-footer">
+        <button class="btn btn-ghost" onclick="goTo('step2')">← Back</button>
+        <button class="btn btn-green" id="submitBtn" onclick="submitBatch()">✓ &nbsp;Submit & Execute Conversion</button>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+
+<!-- ════ EMPLOYEE POPUP ════ -->
+<div class="overlay" id="empModal">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="mt">Employees — BC-JUL2026-001</div>
+      <button class="mc" onclick="closeModal('empModal')">✕</button>
+    </div>
+    <div class="modal-bd">
+      <table class="modal-tbl">
+        <thead><tr><th>#</th><th>Newer ID</th><th>Newer Name</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>NW-10201</td><td><span class="link">Aditya Kumar</span></td></tr>
+          <tr><td>2</td><td>NW-10202</td><td><span class="link">Sneha Rajput</span></td></tr>
+          <tr><td>3</td><td>NW-10203</td><td><span class="link">Rohan Mehta</span></td></tr>
+          <tr><td>4</td><td>NW-10204</td><td><span class="link">Priya Sharma</span></td></tr>
+          <tr><td>5</td><td>NW-10205</td><td><span class="link">Vikram Singh</span></td></tr>
+          <tr><td colspan="3" style="text-align:center;color:#bbb;padding:10px;font-style:italic">… and 37 more</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('empModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ REMOVE CONFIRM MODAL ════ -->
+<div class="overlay" id="removeModal">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="mt">Remove Employee</div>
+      <button class="mc" onclick="closeModal('removeModal')">✕</button>
+    </div>
+    <div class="modal-bd">
+      <p style="font-size:13px;color:#444;line-height:1.7">
+        Are you sure you want to remove <strong id="removeEmpName"></strong> from this batch?<br>
+        <span style="font-size:12px;color:#999">To re-include this employee, go back and re-upload a corrected sheet.</span>
+      </p>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('removeModal')">Cancel</button>
+      <button class="btn btn-sm" style="background:#fef2f2;color:#c0392b;border:1px solid #fca5a5" onclick="confirmRemove()">Yes, Remove</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ TOAST ════ -->
+<div class="toast" id="toast">
+  <span id="toastIcon">✅</span>
+  <span id="toastMsg">Done</span>
+</div>
+
+
+<script>
+// ── Employee data ──
+const emps = [
+  { sno:1,  batch:'JUL 2026', id:'NW-10201', name:'Aditya Kumar',    bu:'Engineering',  comp:'Backend',   band:'L2', desig:'Software Engineer',  type:'Full Time', doj:'13 Jul 2026', dur:'NA', psd:'NA',          ped:'NA',          err:null },
+  { sno:2,  batch:'JUL 2026', id:'NW-10202', name:'Sneha Rajput',    bu:'Product',      comp:'Frontend',  band:'L1', desig:'Junior Developer',   type:'Probation', doj:'13 Jul 2026', dur:'6 mo', psd:'13 Jul 2026', ped:'13 Jan 2027', err:null },
+  { sno:3,  batch:'JUL 2026', id:'NW-10203', name:'Rohan Mehta',     bu:'Engineering',  comp:'DevOps',    band:'L2', desig:'Software Engineer',  type:'Full Time', doj:'13 Jul 2026', dur:'NA', psd:'NA',          ped:'NA',          err:null },
+  { sno:4,  batch:'JUL 2026', id:'NW-10204', name:'Priya Sharma',    bu:'Design',       comp:'UX',        band:'L1', desig:'UI/UX Designer',     type:'Probation', doj:'13 Jul 2026', dur:'6 mo', psd:'13 Jul 2026', ped:'13 Jan 2027', err:null },
+  { sno:5,  batch:'JUL 2026', id:'NW-10205', name:'Vikram Singh',    bu:'QA',           comp:'Testing',   band:'L2', desig:'QA Engineer',        type:'Full Time', doj:'13 Jul 2026', dur:'NA', psd:'NA',          ped:'NA',          err:null },
+  { sno:6,  batch:'JUL 2026', id:'NW-99999', name:'—',              bu:'Data',         comp:'Analytics', band:'L1', desig:'Analyst',            type:'Full Time', doj:'13 Jul 2026', dur:'NA', psd:'NA',          ped:'NA',          err:'Newer ID NW-99999 not found. Not an active ATT trainee.' },
+  { sno:7,  batch:'JUL 2026', id:'NW-10207', name:'Anjali Nair',     bu:'Engineering',  comp:'Backend',   band:'L2', desig:'Software Engineer',  type:'Full Time', doj:'13 Jul 2026', dur:'NA', psd:'NA',          ped:'NA',          err:null },
+  { sno:8,  batch:'JUL 2026', id:'NW-10208', name:'Rahul Verma',     bu:'Product',      comp:'Frontend',  band:'L1', desig:'Junior Developer',   type:'Probation', doj:'13 Jul 2026', dur:'6 mo', psd:'13 Jul 2026', ped:'13 Jan 2027', err:null },
+  { sno:9,  batch:'JUL 2026', id:'NW-10209', name:'Kavya Reddy',     bu:'Engineering',  comp:'Backend',   band:'L2', desig:'Software Engineer',  type:'Full Time', doj:'13 Jul 2026', dur:'NA', psd:'NA',          ped:'NA',          err:null },
+  { sno:10, batch:'JUL 2026', id:'NW-10210', name:'Arjun Patel',     bu:'Design',       comp:'UX',        band:'L1', desig:'Junior Designer',    type:'Probation', doj:'13 Jul 2026', dur:'',   psd:'13 Jul 2026', ped:'—',           err:'Probation End Date is missing. Required for Probation conversions.' },
+];
+
+const removed = new Set();
+let pending = null;
+
+function renderTable() {
+  const tbody = document.getElementById('empBody');
+  tbody.innerHTML = '';
+  let count = 0;
+  emps.forEach((e, i) => {
+    if (removed.has(i)) return;
+    count++;
+    const isErr = !!e.err;
+    const tr = document.createElement('tr');
+    if (isErr) tr.className = 'row-err';
+    tr.innerHTML = `
+      <td>${e.sno}</td>
+      <td>${e.batch}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:6px">
+          ${isErr ? `<span class="err-i" data-tip="${e.err}">i</span>` : ''}
+          ${e.id}
+        </div>
+      </td>
+      <td>${isErr && e.name === '—' ? '<span class="na">Not found</span>' : e.name}</td>
+      <td>${e.bu}</td><td>${e.comp}</td><td>${e.band}</td><td>${e.desig}</td>
+      <td><span class="badge ${e.type === 'Full Time' ? 'badge-green' : 'badge-orange'}">${e.type}</span></td>
+      <td>${e.doj}</td>
+      <td>${e.dur || '<span class="na">NA</span>'}</td>
+      <td>${e.psd === 'NA' ? '<span class="na">NA</span>' : e.psd}</td>
+      <td>${e.ped === 'NA' ? '<span class="na">NA</span>' : (e.ped === '—' ? '<span class="missing">Missing</span>' : e.ped)}</td>
+      <td>
+        <button class="remove-btn" title="Remove" onclick="askRemove(${i},'${e.name}')">🗑</button>
+      </td>`;
+    tbody.appendChild(tr);
+  });
+
+  const total = emps.filter((_,i)=>!removed.has(i)).length;
+  const ft    = emps.filter((_,i)=>!removed.has(i) && emps[i].type==='Full Time').length;
+  const prob  = emps.filter((_,i)=>!removed.has(i) && emps[i].type==='Probation').length;
+  const errs  = emps.filter((_,i)=>!removed.has(i) && !!emps[i].err).length;
+
+  document.getElementById('sTotal').textContent = total;
+  document.getElementById('sFT').textContent = ft;
+  document.getElementById('sProb').textContent = prob;
+  document.getElementById('sErr').textContent = errs;
+  document.getElementById('tblInfo').textContent = `Showing 1 to ${count} of ${total}`;
+
+  const banner  = document.getElementById('errBanner');
+  const nextBtn = document.getElementById('nextBtn2');
+  if (errs > 0) {
+    banner.style.display = 'flex';
+    banner.innerHTML = `⚠️ &nbsp;<strong>${errs} row${errs>1?'s have':' has'} errors</strong> — please remove the flagged employees before proceeding.`;
+    nextBtn.disabled = true; nextBtn.style.opacity = '0.4'; nextBtn.style.cursor = 'not-allowed';
+  } else {
+    banner.style.display = 'none';
+    nextBtn.disabled = false; nextBtn.style.opacity = '1'; nextBtn.style.cursor = 'pointer';
+  }
+}
+
+function askRemove(i, name) {
+  pending = i;
+  document.getElementById('removeEmpName').textContent =
+    name !== '—' ? name : `employee ${emps[i].id}`;
+  openModal('removeModal');
+}
+function confirmRemove() {
+  if (pending !== null) removed.add(pending);
+  pending = null;
+  closeModal('removeModal');
+  renderTable();
+  showToast('Employee removed from batch');
+}
+
+let uploaded = false;
+function simulateUpload() {
+  if (uploaded) return;
+  uploaded = true;
+  const z = document.getElementById('uploadZone');
+  z.classList.add('has-file');
+  document.getElementById('uploadIcon').textContent = '✅';
+  document.getElementById('uploadTitle').textContent = 'Bootcamp_July2026_Data.xlsx';
+  document.getElementById('uploadSub').innerHTML = '42 records detected &nbsp;·&nbsp; 48 KB';
+  document.getElementById('uploadSuccess').style.display = 'block';
+  document.getElementById('nextBtn1').style.display = 'inline-flex';
+}
+
+function submitBatch() {
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = '⏳ Processing…';
+  setTimeout(() => {
+    goTo('listing');
+    showToast('✅ Batch BC-JUL2026-001 submitted. 40 employees are being converted.');
+    btn.disabled = false;
+    btn.innerHTML = '✓ &nbsp;Submit & Execute Conversion';
+  }, 1800);
+}
+
+function goTo(s) {
+  document.querySelectorAll('.screen').forEach(x => x.classList.remove('active'));
+  document.getElementById('screen-' + s).classList.add('active');
+  window.scrollTo(0, 0);
+  if (s === 'step2') renderTable();
+}
+function openModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+document.querySelectorAll('.overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) o.classList.remove('show'); });
+});
+</script>
+</body>
+</html>
